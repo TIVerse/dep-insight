@@ -1,0 +1,208 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "dep-insight",
+    "version": "0.2.0"
+  },
+  "workspace_root": "/home/eshanized/TIVisionOSS/crates/dep-insight/tests/samples/small_project",
+  "summary": {
+    "total_dependencies": 9,
+    "unique_crates": 9,
+    "duplicate_crates": 0
+  },
+  "diagnostics": {
+    "duplicates": [],
+    "vulnerabilities": [],
+    "licenses": {
+      "by_id": {
+        "(MIT OR Apache-2.0) AND Unicode-3.0": 1,
+        "MIT OR Apache-2.0": 7
+      },
+      "violations": []
+    },
+    "heavy": [
+      {
+        "package": "serde_derive 1.0.228",
+        "score": 2.6999999999999997,
+        "reasons": [
+          "large transitive graph"
+        ]
+      },
+      {
+        "package": "syn 2.0.106",
+        "score": 2.3999999999999995,
+        "reasons": [
+          "large transitive graph"
+        ]
+      },
+      {
+        "package": "serde 1.0.228",
+        "score": 1.7,
+        "reasons": [
+          "large transitive graph"
+        ]
+      },
+      {
+        "package": "proc-macro2 1.0.101",
+        "score": 1.5999999999999999,
+        "reasons": [
+          "large transitive graph"
+        ]
+      },
+      {
+        "package": "quote 1.0.41",
+        "score": 1.2999999999999998,
+        "reasons": [
+          "large transitive graph"
+        ]
+      },
+      {
+        "package": "serde_core 1.0.228",
+        "score": 1.0,
+        "reasons": [
+          "large transitive graph"
+        ]
+      },
+      {
+        "package": "unicode-ident 1.0.19",
+        "score": 0.6,
+        "reasons": [
+          "large transitive graph"
+        ]
+      },
+      {
+        "package": "anyhow 1.0.100",
+        "score": 0.3,
+        "reasons": [
+          "large transitive graph"
+        ]
+      }
+    ]
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": 0,
+        "name": "anyhow",
+        "version": "1.0.100",
+        "kind": "normal"
+      },
+      {
+        "id": 1,
+        "name": "proc-macro2",
+        "version": "1.0.101",
+        "kind": "normal"
+      },
+      {
+        "id": 2,
+        "name": "quote",
+        "version": "1.0.41",
+        "kind": "normal"
+      },
+      {
+        "id": 3,
+        "name": "serde",
+        "version": "1.0.228",
+        "kind": "normal"
+      },
+      {
+        "id": 4,
+        "name": "serde_core",
+        "version": "1.0.228",
+        "kind": "normal"
+      },
+      {
+        "id": 5,
+        "name": "serde_derive",
+        "version": "1.0.228",
+        "kind": "normal"
+      },
+      {
+        "id": 6,
+        "name": "small-test-project",
+        "version": "0.1.0",
+        "kind": "root"
+      },
+      {
+        "id": 7,
+        "name": "syn",
+        "version": "2.0.106",
+        "kind": "normal"
+      },
+      {
+        "id": 8,
+        "name": "unicode-ident",
+        "version": "1.0.19",
+        "kind": "normal"
+      }
+    ],
+    "edges": [
+      {
+        "from": 1,
+        "to": 8,
+        "kind": "normal"
+      },
+      {
+        "from": 2,
+        "to": 1,
+        "kind": "normal"
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "kind": "normal"
+      },
+      {
+        "from": 3,
+        "to": 5,
+        "kind": "normal"
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "kind": "dev"
+      },
+      {
+        "from": 5,
+        "to": 1,
+        "kind": "normal"
+      },
+      {
+        "from": 5,
+        "to": 2,
+        "kind": "normal"
+      },
+      {
+        "from": 5,
+        "to": 7,
+        "kind": "normal"
+      },
+      {
+        "from": 6,
+        "to": 0,
+        "kind": "normal"
+      },
+      {
+        "from": 6,
+        "to": 3,
+        "kind": "normal"
+      },
+      {
+        "from": 7,
+        "to": 1,
+        "kind": "normal"
+      },
+      {
+        "from": 7,
+        "to": 2,
+        "kind": "normal"
+      },
+      {
+        "from": 7,
+        "to": 8,
+        "kind": "normal"
+      }
+    ]
+  },
+  "suggestions": []
+}

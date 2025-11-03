@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self';">
+    <title>dep-insight - Dependency Visualization</title>
+    <script src="d3.v7.min.js"></script>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div id="header">
+        <h1>📦 dep-insight</h1>
+        <div id="controls">
+            <input type="text" id="search" placeholder="Search packages...">
+            <button id="theme-toggle">🌓 Toggle Theme</button>
+            <button id="reset-zoom">🔍 Reset Zoom</button>
+        </div>
+    </div>
+
+    <svg id="graph"></svg>
+
+    <div id="info-panel">
+        <h3 id="info-name">Package Info</h3>
+        <p><strong>Version:</strong> <span id="info-version"></span></p>
+        <p><strong>Type:</strong> <span id="info-type"></span></p>
+        <p><strong>Dependencies:</strong> <span id="info-deps"></span></p>
+    </div>
+
+    <div id="stats">
+        <div><strong>Total:</strong> <span id="stat-total">0</span> packages</div>
+        <div><strong>Duplicates:</strong> <span id="stat-duplicates">0</span></div>
+        <div><strong>Vulnerabilities:</strong> <span id="stat-vulns">0</span></div>
+    </div>
+
+    <!-- REPORT_DATA -->
+
+    <script defer src="app.js"></script>
+</body>
+</html>

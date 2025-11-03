@@ -1,0 +1,107 @@
+# GitLab CI/CD configuration for dep-insight
+
+stages:
+  - check
+  - test
+  - build
+
+variables:
+  CARGO_HOME: $CI_PROJECT_DIR/.cargo
+  RUST_BACKTRACE: "1"
+
+# Cache cargo dependencies
+cache:
+  key: ${CI_COMMIT_REF_SLUG}
+  paths:
+    - .cargo/
+    - target/
+
+# Lint: format check
+fmt:
+  stage: check
+  image: rust:1.82
+  script:
+    - rustup component add rustfmt
+    - cargo fmt --all -- --check
+  only:
+    - merge_requests
+    - main
+
+# Lint: clippy
+clippy:
+  stage: check
+  image: rust:1.82
+  script:
+    - rustup component add clippy
+    - cargo clippy --all-targets --all-features -- -D warnings
+  only:
+    - merge_requests
+    - main
+
+# Test: run all tests
+test:
+  stage: test
+  image: rust:1.82
+  script:
+    - cargo test --all --locked
+  only:
+    - merge_requests
+    - main
+
+# Test: with all features
+test-all-features:
+  stage: test
+  image: rust:1.82
+  script:
+    - cargo test --all-features --locked
+  only:
+    - merge_requests
+    - main
+
+# Test: no default features
+test-no-default:
+  stage: test
+  image: rust:1.82
+  script:
+    - cargo build --no-default-features --locked
+    - cargo test --no-default-features --locked
+  only:
+    - merge_requests
+    - main
+
+# Test: MSRV (Minimum Supported Rust Version)
+test-msrv:
+  stage: test
+  image: rust:1.70
+  script:
+    - cargo test --all --locked
+  allow_failure: true
+  only:
+    - merge_requests
+    - main
+
+# Build: release build
+build:
+  stage: build
+  image: rust:1.82
+  script:
+    - cargo build --release --all --locked
+  artifacts:
+    paths:
+      - target/release/cargo-dep-insight
+    expire_in: 1 week
+  only:
+    - main
+    - tags
+
+# Optional: cargo audit (best-effort)
+audit:
+  stage: check
+  image: rust:1.82
+  script:
+    - cargo install cargo-audit || true
+    - cargo audit || true
+  allow_failure: true
+  only:
+    - schedules
+    - main
